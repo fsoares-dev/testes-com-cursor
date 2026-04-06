@@ -1,0 +1,60 @@
+<div class="page-head">
+  <a routerLink="/" class="back">← Início</a>
+  <h1>Gestação especial</h1>
+</div>
+
+<p class="hint" *ngIf="erro">{{ erro }}</p>
+
+<div class="layout">
+  <form class="panel" (ngSubmit)="salvar()">
+    <h2>{{ editandoId != null ? 'Editar' : 'Novo registro' }}</h2>
+    <label>
+      Identificação do animal (brinco / nome)
+      <input type="text" name="idAnimal" [(ngModel)]="form.identificacaoAnimal" required />
+    </label>
+    <label>
+      Início da gestação
+      <input type="date" name="ini" [(ngModel)]="form.dataInicioGestacao" required />
+    </label>
+    <label>
+      Previsão de parto (opcional)
+      <input type="date" name="prev" [(ngModel)]="form.dataPrevistaPartoInput" />
+    </label>
+    <label>
+      Cuidados especiais
+      <textarea name="cuidados" rows="4" [(ngModel)]="form.cuidadosEspeciais"></textarea>
+    </label>
+    <div class="actions">
+      <button type="submit">Salvar</button>
+      <button type="button" class="secondary" (click)="novo()">Limpar</button>
+    </div>
+  </form>
+
+  <div class="panel grow">
+    <h2>Animais acompanhados</h2>
+    <div class="table-wrap" *ngIf="lista.length; else vazio">
+      <table>
+        <thead>
+          <tr>
+            <th>Animal</th>
+            <th>Início</th>
+            <th>Previsão</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of lista">
+            <td>{{ r.identificacaoAnimal }}</td>
+            <td>{{ r.dataInicioGestacao | slice : 0 : 10 }}</td>
+            <td>{{ r.dataPrevistaParto ? (r.dataPrevistaParto | slice : 0 : 10) : '—' }}</td>
+            <td class="row-actions">
+              <button type="button" class="link" (click)="editar(r)">Editar</button>
+              <button type="button" class="link danger" (click)="excluir(r.id)">Excluir</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ng-template #vazio><p class="muted">Nenhum registro ainda.</p></ng-template>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+<div class="page-head">
+  <a routerLink="/" class="back">← Início</a>
+  <h1>Vacinas</h1>
+</div>
+
+<p class="hint" *ngIf="erro">{{ erro }}</p>
+
+<div class="layout">
+  <form class="panel" (ngSubmit)="salvar()">
+    <h2>{{ editandoId != null ? 'Editar' : 'Novo registro' }}</h2>
+    <label>
+      Nome da vacina
+      <input type="text" name="nome" [(ngModel)]="form.nome" required />
+    </label>
+    <label>
+      Data da aplicação
+      <input type="date" name="data" [(ngModel)]="form.dataAplicacao" required />
+    </label>
+    <label>
+      Fabricante
+      <input type="text" name="fab" [(ngModel)]="form.fabricante" />
+    </label>
+    <label>
+      Lote
+      <input type="text" name="lote" [(ngModel)]="form.lote" />
+    </label>
+    <label>
+      Observações
+      <textarea name="obs" rows="3" [(ngModel)]="form.observacoes"></textarea>
+    </label>
+    <div class="actions">
+      <button type="submit">Salvar</button>
+      <button type="button" class="secondary" (click)="novo()">Limpar</button>
+    </div>
+  </form>
+
+  <div class="panel grow">
+    <h2>Registros</h2>
+    <div class="table-wrap" *ngIf="lista.length; else vazio">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Data</th>
+            <th>Lote</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of lista">
+            <td>{{ r.nome }}</td>
+            <td>{{ r.dataAplicacao | slice : 0 : 10 }}</td>
+            <td>{{ r.lote || '—' }}</td>
+            <td class="row-actions">
+              <button type="button" class="link" (click)="editar(r)">Editar</button>
+              <button type="button" class="link danger" (click)="excluir(r.id)">Excluir</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ng-template #vazio><p class="muted">Nenhum registro ainda.</p></ng-template>
+  </div>
+</div>

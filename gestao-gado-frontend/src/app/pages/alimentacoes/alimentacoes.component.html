@@ -1,0 +1,60 @@
+<div class="page-head">
+  <a routerLink="/" class="back">← Início</a>
+  <h1>Alimentação</h1>
+</div>
+
+<p class="hint" *ngIf="erro">{{ erro }}</p>
+
+<div class="layout">
+  <form class="panel" (ngSubmit)="salvar()">
+    <h2>{{ editandoId != null ? 'Editar' : 'Novo registro' }}</h2>
+    <label>
+      Data
+      <input type="date" name="data" [(ngModel)]="form.data" required />
+    </label>
+    <label>
+      Tipo de alimento
+      <input type="text" name="tipo" [(ngModel)]="form.tipoAlimento" required />
+    </label>
+    <label>
+      Quantidade (kg)
+      <input type="number" name="qtd" [(ngModel)]="form.quantidadeKg" min="0" step="0.01" required />
+    </label>
+    <label>
+      Observações
+      <textarea name="obs" rows="3" [(ngModel)]="form.observacoes"></textarea>
+    </label>
+    <div class="actions">
+      <button type="submit">Salvar</button>
+      <button type="button" class="secondary" (click)="novo()">Limpar</button>
+    </div>
+  </form>
+
+  <div class="panel grow">
+    <h2>Registros</h2>
+    <div class="table-wrap" *ngIf="lista.length; else vazio">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Tipo</th>
+            <th>Kg</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of lista">
+            <td>{{ r.data | slice : 0 : 10 }}</td>
+            <td>{{ r.tipoAlimento }}</td>
+            <td>{{ r.quantidadeKg }}</td>
+            <td class="row-actions">
+              <button type="button" class="link" (click)="editar(r)">Editar</button>
+              <button type="button" class="link danger" (click)="excluir(r.id)">Excluir</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ng-template #vazio><p class="muted">Nenhum registro ainda.</p></ng-template>
+  </div>
+</div>

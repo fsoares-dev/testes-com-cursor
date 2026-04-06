@@ -1,0 +1,16 @@
+<header class="top">
+  <div class="brand">
+    <a routerLink="/" class="logo">{{ title }}</a>
+  </div>
+  <nav class="nav">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Início</a>
+    <a routerLink="/alimentacoes" routerLinkActive="active">Alimentação</a>
+    <a routerLink="/vacinas" routerLinkActive="active">Vacinas</a>
+    <a routerLink="/gestacoes-especiais" routerLinkActive="active">Gestação</a>
+    <a routerLink="/rebanho" routerLinkActive="active">Rebanho</a>
+  </nav>
+</header>
+
+<main class="main">
+  <router-outlet />
+</main>
